@@ -195,7 +195,7 @@
         <div class="col bad">
           <div class="col-head">Existing box auth — wrong shape to reuse</div>
           <div class="col-body"><ul>
-            <li>Human creds live in <code>goonbot.users.config</code>, keyed by Discord integer <code>user_id</code>.</li>
+            <li>Human creds live in another service's users table, keyed by Discord integer <code>user_id</code>.</li>
             <li>One user (the owner); no email, no self-signup.</li>
             <li>PBKDF2-HMAC-SHA256 / 200k; stateless HMAC session cookie with a shared secret.</li>
             <li>docs-hub piggybacks on it for the owner's single login.</li>
@@ -207,7 +207,7 @@
             <li>Robot-islands' own email-keyed <code>users</code> table (multiplayer-ready).</li>
             <li>scrypt (memory-hard) instead of PBKDF2.</li>
             <li>Server-side sessions table → revocable / bannable.</li>
-            <li>Independent of the goonbot identity; not reused.</li>
+            <li>Independent of the other service's identity; not reused.</li>
           </ul></div>
         </div>
       </div>
@@ -408,7 +408,7 @@ CREATE INDEX sessions_user_id_idx ON sessions(user_id);</code></pre>
         <div class="defer"><div class="dt">Email verification + password reset</div><div class="dd">Later — needs SMTP.</div></div>
         <div class="defer"><div class="dt">nginx public exposure</div><div class="dd">When the client consumes the API.</div></div>
         <div class="defer"><div class="dt">Least-privilege DB role</div><div class="dd">Deferred; box runs services as root by convention.</div></div>
-        <div class="defer"><div class="dt">Reusing the goonbot.users owner identity</div><div class="dd">Wrong shape; not reused.</div></div>
+        <div class="defer"><div class="dt">Reusing the other service's owner identity</div><div class="dd">Wrong shape; not reused.</div></div>
       </div>
     </section>
 
