@@ -47,8 +47,8 @@ Verified during brainstorming:
 - A **`robot_islands` role** exists (login, has a password, non-superuser) and
   owns an already-provisioned **`robot_islands_dev`** database.
 - An **existing cross-service auth convention** exists but is the **wrong
-  shape** for this slice: human-login creds live in `goonbot.users.config`
-  (jsonb), keyed by Discord integer `user_id`, **1 user (the owner)**, hashed
+  shape** for this slice: human-login creds live in another service's
+  users table, keyed by Discord integer `user_id`, **1 user (the owner)**, hashed
   PBKDF2-HMAC-SHA256/200k, with stateless HMAC-signed session cookies
   (`<uid>.<ts>.<nonce>.<hmac>`, shared `SESSION_SECRET`). docs-hub reuses it.
   - It is **Discord-keyed, single-owner, no email, no self-signup** → robot-
@@ -256,4 +256,4 @@ state server-side — not flipped here.
 - **Email verification + password reset** → later (needs SMTP).
 - **nginx public exposure** → when the client consumes the API.
 - **Least-privilege DB role** → deferred; box runs services as root by convention.
-- **Importing the existing `goonbot.users` owner identity** → out of shape; not reused.
+- **Importing the other service's owner identity** → out of shape; not reused.
