@@ -117,11 +117,14 @@ per-IP rate limiting, a hardened WebSocket transport, and SQL migrations.
 
 ```bash
 cd server
-cp .env.example .env       # configure DATABASE_URL
+cp .env.example .env       # set DATABASE_URL; COOKIE_SECURE=0 for plain HTTP
 npm install
-npx tsx src/migrate.ts     # apply migrations (needs Postgres)
-npx tsx src/index.ts       # serve API + WebSocket + /health
+createdb robot_islands     # the database DATABASE_URL names (needs Postgres)
+npx tsx --env-file=.env src/migrate.ts     # apply migrations
+npx tsx --env-file=.env src/index.ts       # serve API + WebSocket + /health
 ```
+
+Then run `npm run dev` in the repository root and open http://localhost:5173.
 
 ### Tests
 
