@@ -80,14 +80,16 @@ npm install
 npm run dev        # vite dev server on http://localhost:5173
 ```
 
-Open the URL and you're in. The game boots online (server-authoritative) by
-default — add `?server=0` to play fully offline in your browser.
+Open http://localhost:5173/?server=0 and you're in: the game runs fully offline
+in your browser. Without `?server=0` it boots online (server-authoritative) and
+asks you to log in, which needs the server from
+[Running the server](#running-the-server) beside it.
 
 Building for production:
 
 ```bash
 npm run build      # tsc -b && vite build
-npm run preview    # serve the built bundle
+npm run preview    # serve the built bundle on http://localhost:4173/?server=0
 ```
 
 ---
